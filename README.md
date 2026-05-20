@@ -57,6 +57,17 @@ python cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.001 --price 
 python cli.py --symbol BTCUSDT --side SELL --type STOP --quantity 0.001 --price 44000.00 --stop-price 44500.00
 ```
 
+## Web UI Dashboard (Bonus Feature)
+
+In addition to the CLI, this bot includes a Flask-based Web Dashboard. 
+
+To run the Web UI:
+```bash
+python app.py
+```
+Then navigate to `http://localhost:5000` in your browser. 
+From the dashboard you can place MARKET, LIMIT, and STOP orders using a graphical interface and view a live-updating stream of the `trading_bot.log` right on the page.
+
 ## Order Types Supported
 - **MARKET**: Executes immediately at the best available market price.
 - **LIMIT**: Executes at the specified limit `--price` or better (time in force: GTC).
