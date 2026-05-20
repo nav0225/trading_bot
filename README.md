@@ -4,7 +4,7 @@ A Python application to place MARKET, LIMIT, and STOP orders on the Binance Futu
 
 ## Prerequisites
 - Python 3.10+
-- `requests` library
+- See `requirements.txt` for dependencies (includes `requests` and `Flask`).
 
 ## Installation
 1. Clone the repository or extract the zip file.
@@ -78,6 +78,24 @@ From the dashboard you can place MARKET, LIMIT, and STOP orders using a graphica
 Logs are automatically written to `trading_bot.log` in the root directory of the project. A Rotating File Handler is used, limiting the file size to 5 MB with up to 3 backups.
 
 ## Assumptions
-- The system time is accurately synced. Significant desync will cause Binance to reject requests with a `Timestamp for this request is outside of the recvWindow` error (handled by returning the Binance error msg).
+- The bot automatically syncs with Binance server time via a `/fapi/v1/time` call on startup, so local clock drift is handled transparently.
 - The supplied `--symbol` must be valid on the Binance Futures Testnet (e.g., BTCUSDT).
 - The user has sufficient margin in their testnet account to place the orders.
+
+## Sample Log Output
+
+Below are examples of the internal logs generated in `trading_bot.log` during order execution:
+
+**MARKET Order:**
+```text
+2026-05-21 01:14:00,102 | INFO     | bot.client | Server time offset: -9943ms
+2026-05-21 01:14:00,215 | INFO     | bot.client | API request sent | endpoint: /fapi/v1/order | method: POST | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001', 'timestamp': 1779306235659, 'recvWindow': 5000}
+2026-05-21 01:14:00,318 | INFO     | bot.client | API response received | status: 200 | body: {"orderId":13169396899,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"36RzirCZSh0ZLb9wD05fk7","price":"0.00","avgPrice":"0.00","origQty":"0.0010","executedQty":"0.0000"}
+```
+
+**LIMIT Order:**
+```text
+2026-05-21 01:03:07,725 | INFO     | bot.client | Server time offset: -9829ms
+2026-05-21 01:03:07,812 | INFO     | bot.client | API request sent | endpoint: /fapi/v1/order | method: POST | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': '0.001', 'price': '45000.00', 'timeInForce': 'GTC', 'timestamp': 1779305584443, 'recvWindow': 5000}
+2026-05-21 01:03:07,955 | INFO     | bot.client | API response received | status: 200 | body: {"orderId":13169352922,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"x9ZabCdEFg12","price":"45000.00","avgPrice":"0.00","origQty":"0.0010","executedQty":"0.0000"}
+```
