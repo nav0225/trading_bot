@@ -1,0 +1,9 @@
+trading_bot.log
+trading_bot.log.*
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+dist/
+.venv/
+venv/
